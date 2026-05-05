@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>StyleImpulse | Магазин одежды</title>
+    <!-- Font Awesome CDN (иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-tshirt"></i> StyleImpulse
+            </a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Каталог</a></li>
+                    <li><a href="#">Новинки</a></li>
+                    <li><a href="#">Распродажа</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#" class="icon-link"><i class="fas fa-search"></i></a>
+                <a href="#" class="icon-link"><i class="fas fa-user"></i></a>
+                <a href="#" class="icon-link cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count">3</span></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <ul class="mobile-nav-list">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Каталог</a></li>
+                <li><a href="#">Новинки</a></li>
+                <li><a href="#">Распродажа</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ БАННЕР -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">Осень-Зима 2026</span>
+                <h1>Новая коллекция <span class="orange-text">уже здесь</span></h1>
+                <p>Минимализм, комфорт и стиль для каждого дня. Откройте для себя тренды сезона.</p>
+                <a href="#" class="btn btn-primary pulse-btn">Смотреть новинки <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image fade-in">
+                <img src="https://alamode.ru/image/catalog/stati/ulichnaja-moda-v-2021-godu/1.jpg" alt="Модная одежда">
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТЕГОРИИ -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Категории</h2>
+                <a href="#" class="view-all">Все категории <i class="fas fa-long-arrow-alt-right"></i></a>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card slide-up" data-category="outerwear">
+                    <div class="category-icon"><i class="fas fa-vest"></i></div>
+                    <h3>Верхняя одежда</h3>
+                    <p>Куртки, пальто, пуховики</p>
+                </div>
+                <div class="category-card slide-up" style="animation-delay: 0.1s" data-category="t-shirts">
+                    <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+                    <h3>Футболки и топы</h3>
+                    <p>Хлопок, лён, трикотаж</p>
+                </div>
+                <div class="category-card slide-up" style="animation-delay: 0.2s" data-category="shoes">
+                    <div class="category-icon"><i class="fas fa-shoe-prints"></i></div>
+                    <h3>Обувь</h3>
+                    <p>Кроссовки, ботинки, туфли</p>
+                </div>
+                <div class="category-card slide-up" style="animation-delay: 0.3s" data-category="accessories">
+                    <div class="category-icon"><i class="fas fa-hat-cowboy"></i></div>
+                    <h3>Аксессуары</h3>
+                    <p>Сумки, шапки, ремни</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КНОПКИ ФИЛЬТРАЦИИ (ДЕНЬ 3) -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все товары</button>
+                <button class="filter-btn" data-filter="outerwear">Верхняя одежда</button>
+                <button class="filter-btn" data-filter="t-shirts">Футболки и топы</button>
+                <button class="filter-btn" data-filter="shoes">Обувь</button>
+                <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТОВАРЫ (с дата-атрибутами для фильтрации) -->
+    <section class="products">
+        <div class="container"><div class="products">
+    <div class="container">
+        <div class="section-header">
+            <h2>Популярные товары</h2>
+        </div>
+        
+        <!-- СПИННЕР (индикатор загрузки) -->
+        <div id="loadingSpinner" class="spinner-container">
+            <div class="spinner"></div>
+            <p>Загрузка товаров...</p>
+        </div>
+        
+        <!-- Сетка товаров (изначально скрыта) -->
+        <div id="productsGrid" class="products-grid" style="display: none;"></div>
+    </div>
+</div>
+            <div class="section-header">
+                <h2>Популярные товары</h2>
+                <a href="#" class="view-all">Весь каталог <i class="fas fa-long-arrow-alt-right"></i></a>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточка 1 - Верхняя одежда -->
+                <div class="product-card fade-in" data-category="outerwear" data-id="0">
+                    <div class="product-image">
+                        <img src="https://vjazhi.ru/images/elenay_perevody/sweaters/Harlow/Harlow2.jpg" alt="Свитер оверсайз">
+                        <span class="product-badge">Хит</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Свитер оверсайз</h3>
+                        <div class="product-price">$89.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 2 - Верхняя одежда (платье) -->
+                <div class="product-card fade-in" style="animation-delay: 0.1s" data-category="outerwear" data-id="1">
+                    <div class="product-image">
+                        <img src="https://postmeridiem-brand.com/upload/dev2fun.imagecompress/webp/iblock/ca7/51t8iynt8vpkyfykdis5mz07bjlec7pu.webp" alt="Платье миди">
+                        <span class="product-badge orange-badge">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Платье миди</h3>
+                        <div class="product-price">$129.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 3 - Верхняя одежда (джинсы) -->
+                <div class="product-card fade-in" style="animation-delay: 0.2s" data-category="outerwear" data-id="2">
+                    <div class="product-image">
+                        <img src="https://4bf109.ycdn.akinoncloud.com/products/2024/01/19/518750/ac5f3266-1bc9-4568-8844-cf86d3f60fe7_size624x818.jpg" alt="Джинсы прямые">
+                    </div>
+                    <div class="product-info">
+                        <h3>Джинсы прямые</h3>
+                        <div class="product-price">$79.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 4 - Обувь -->
+                <div class="product-card fade-in" style="animation-delay: 0.3s" data-category="shoes" data-id="3">
+                    <div class="product-image">
+                        <img src="https://static.insales-cdn.com/images/products/1/4765/911626909/DSC01055_result.jpg" alt="Кроссовки">
+                        <span class="product-badge sale-badge">-20%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Кроссовки белые</h3>
+                        <div class="product-price"><span class="old-price">$99.99</span> $79.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Дополнительные товары для демонстрации фильтрации (День 3) -->
+                <!-- Карточка 5 - Аксессуары -->
+                <div class="product-card fade-in" data-category="accessories" data-id="4">
+                    <div class="product-image">
+                        <img src="https://static.insales-cdn.com/images/products/1/4859/984470267/7178708669.jpg" alt="Сумка кожаная">
+                        <span class="product-badge">Хит</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Сумка кожаная</h3>
+                        <div class="product-price">$149.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 6 - Футболки -->
+                <div class="product-card fade-in" style="animation-delay: 0.1s" data-category="t-shirts" data-id="5">
+                    <div class="product-image">
+                        <img src="https://tvoe.ru/img/2i8p3bo/product/754/1005/8/4660303275015-5.jpg" alt="Футболка хлопок">
+                        <span class="product-badge orange-badge">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Футболка хлопок</h3>
+                        <div class="product-price">$39.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 7 - Аксессуары -->
+                <div class="product-card fade-in" style="animation-delay: 0.2s" data-category="accessories" data-id="6">
+                    <div class="product-image">
+                        <img src="https://ir.ozone.ru/s3/multimedia-s/c1000/6814984348.jpg" alt="Часы наручные">
+                    </div>
+                    <div class="product-info">
+                        <h3>Часы наручные</h3>
+                        <div class="product-price">$199.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 8 - Обувь -->
+                <div class="product-card fade-in" style="animation-delay: 0.3s" data-category="shoes" data-id="7">
+                    <div class="product-image">
+                        <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd43b3416099a43548afa2d9300f46a521.jpg" alt="Ботинки зимние">
+                        <span class="product-badge sale-badge">-15%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ботинки зимние</h3>
+                        <div class="product-price"><span class="old-price">$179.99</span> $152.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container features-container">
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-truck-fast"></i>
+                <h3>Бесплатная доставка</h3>
+                <p>При заказе от $100</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-rotate-left"></i>
+                <h3>Легкий возврат</h3>
+                <p>30 дней на возврат</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-lock"></i>
+                <h3>Безопасная оплата</h3>
+                <p>Защита ваших данных</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-headset"></i>
+                <h3>Поддержка 24/7</h3>
+                <p>Ответим на вопросы</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+<section class="contact-form-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Есть вопросы?</h2>
+            <p>Напишите нам</p>
+        </div>
+        <form id="feedbackForm" class="feedback-form">
+            <input type="text" id="formName" placeholder="Ваше имя" required>
+            <input type="email" id="formEmail" placeholder="Ваш email" required>
+            <textarea id="formMessage" placeholder="Ваше сообщение" rows="4" required></textarea>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+            <div id="formStatus"></div>
+        </form>
+    </div>
+</section>
+<footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo"><i class="fas fa-tshirt"></i> StyleImpulse</a>
+                <p>Стиль, который вдохновляет. Модная одежда для смелых и уверенных.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Магазин</h4>
+                <ul>
+                    <li><a href="#">Каталог</a></li>
+                    <li><a href="#">Новинки</a></li>
+                    <li><a href="#">Распродажа</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Информация</h4>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Частые вопросы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> hello@styleimpulse.com</li>
+                    <li><i class="fas fa-phone-alt"></i> +7 (999) 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 StyleImpulse. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО (День 3) -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-nav modal-prev" id="modalPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="modal-nav modal-next" id="modalNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImg" src="" alt="Product image">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <button class="btn-add-to-cart orange-hover" id="modalAddToCart">
+                        <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+let productsData = []; // Пустой массив, пока данные не пришли с сервера
+
+// Функция загрузки товаров с сервера
+async function loadProductsFromServer() {
+    const spinner = document.getElementById('loadingSpinner');
+    const productsGrid = document.getElementById('productsGrid');
+    
+    // Показываем спиннер, скрываем сетку
+    spinner.style.display = 'block';
+    productsGrid.style.display = 'none';
+    
+    try {
+        const response = await fetch('http://localhost:3000/api/works');
+        const products = await response.json();
+        productsData = products;
+        
+        console.log('Товары загружены:', productsData.length);
+        
+        // Скрываем спиннер, показываем сетку
+        spinner.style.display = 'none';
+        productsGrid.style.display = 'grid';
+        
+        // Отображаем товары
+        displayProducts(productsData);
+        
+    } catch (error) {
+        console.error('Ошибка:', error);
+        spinner.innerHTML = '<p style="color: red;">Ошибка загрузки товаров</p>';
+    }
+}
+
+// Функция отображения товаров
+function displayProducts(products) {
+    const productsGrid = document.getElementById('productsGrid');
+    productsGrid.innerHTML = '';
+    
+    products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.setAttribute('data-id', product.id);
+        card.setAttribute('data-category', product.category);
+        card.style.animationDelay = `${index * 0.05}s`;
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.imageUrl}" alt="${product.title}">
+                <span class="product-badge">Хит</span>
+            </div>
+            <div class="product-info">
+                <h3>${product.title}</h3>
+                <div class="product-price">$${product.price || '99.99'}</div>
+                <button class="btn-add-to-cart">В корзину</button>
+            </div>
+        `;
+        productsGrid.appendChild(card);
+    });
+}
+
+// Загружаем товары при загрузке страницы
+loadProductsFromServer();
+
+        // ========== 1. ФИЛЬТРАЦИЯ КАРТОЧЕК ==========
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        // Функция фильтрации
+        function filterProducts(category) {
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                    // Добавляем анимацию появления
+                    card.style.animation = 'fadeInUp 0.5s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Обработчики для кнопок фильтрации
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Убираем active у всех кнопок
+                filterButtons.forEach(b => b.classList.remove('active'));
+                // Добавляем active текущей
+                btn.classList.add('active');
+                // Фильтруем товары
+                const filterValue = btn.getAttribute('data-filter');
+                filterProducts(filterValue);
+            });
+        });
+
+        // Фильтрация при клике на категории (День 3 - используем dataset)
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                // Находим соответствующую кнопку фильтра и активируем её
+                filterButtons.forEach(btn => {
+                    if (btn.getAttribute('data-filter') === category) {
+                        btn.click();
+                    }
+                });
+                // Плавный скролл к товарам
+                document.querySelector('.products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // ========== 2. МОДАЛЬНОЕ ОКНО ==========
+        const modal = document.getElementById('productModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        
+        let currentProductId = 0;
+        let currentVisibleProducts = [];
+
+        // Обновляем список видимых товаров для навигации
+        function updateVisibleProducts() {
+            currentVisibleProducts = [];
+            productCards.forEach(card => {
+                if (card.style.display !== 'none') {
+                    const id = parseInt(card.getAttribute('data-id'));
+                    currentVisibleProducts.push(id);
+                }
+            });
+        }
+
+        // Открыть модальное окно с товаром по ID
+        function openModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProductId = productId;
+            updateVisibleProducts();
+            
+            modalImg.src = product.image;
+            modalTitle.textContent = product.title;
+            if (product.oldPrice) {
+                modalPrice.innerHTML = `<span class="old-price">${product.oldPrice}</span> ${product.price}`;
+            } else {
+                modalPrice.textContent = product.price;
+            }
+            modalDescription.textContent = product.description;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Следующий товар
+        function nextProduct() {
+            const currentIndex = currentVisibleProducts.indexOf(currentProductId);
+            if (currentIndex < currentVisibleProducts.length - 1) {
+                const nextId = currentVisibleProducts[currentIndex + 1];
+                openModal(nextId);
+            } else if (currentVisibleProducts.length > 0) {
+                // Зацикливание: переходим к первому
+                openModal(currentVisibleProducts[0]);
+            }
+        }
+
+        // Предыдущий товар
+        function prevProduct() {
+            const currentIndex = currentVisibleProducts.indexOf(currentProductId);
+            if (currentIndex > 0) {
+                const prevId = currentVisibleProducts[currentIndex - 1];
+                openModal(prevId);
+            } else if (currentVisibleProducts.length > 0) {
+                // Зацикливание: переходим к последнему
+                openModal(currentVisibleProducts[currentVisibleProducts.length - 1]);
+            }
+        }
+
+        // Добавляем обработчики кликов на карточки товаров
+        productCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Не открываем модалку, если клик по кнопке "В корзину"
+                if (e.target.closest('.btn-add-to-cart')) {
+                    return;
+                }
+                const productId = parseInt(card.getAttribute('data-id'));
+                openModal(productId);
+            });
+        });
+
+        // Обработчики для модального окна
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', prevProduct);
+        modalNext.addEventListener('click', nextProduct);
+        
+        // Закрытие по клику на фон
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Закрытие по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+            if (e.key === 'ArrowRight' && modal.classList.contains('active')) {
+                nextProduct();
+            }
+            if (e.key === 'ArrowLeft' && modal.classList.contains('active')) {
+                prevProduct();
+            }
+        });
+
+        // ========== 3. КНОПКИ "В КОРЗИНУ" (уведомления) ==========
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        addToCartButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.product-card');
+                const productTitle = card.querySelector('h3').textContent;
+                
+                // Создаём временное уведомление
+                const notification = document.createElement('div');
+                notification.textContent = `✓ ${productTitle} добавлен в корзину!`;
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: var(--orange);
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 40px;
+                    font-weight: 500;
+                    z-index: 2000;
+                    animation: slideInRight 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOutRight 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 2000);
+            });
+        });
+
+        // Добавляем стили для уведомлений (в CSS добавятся позже)
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
+
+        // Мобильное меню
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+// ОТПРАВКА ФОРМЫ
+// ОТПРАВКА ФОРМЫ С ОБРАБОТКОЙ ОШИБОК
+const form = document.getElementById('feedbackForm');
+const statusDiv = document.getElementById('formStatus');
+
+if (form) {
+    form.onsubmit = async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('formName').value;
+        const email = document.getElementById('formEmail').value;
+        const text = document.getElementById('formMessage').value;
+        
+        statusDiv.innerHTML = 'Отправка...';
+        statusDiv.className = '';
+        
+        try {
+            const res = await fetch('http://localhost:3000/api/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, text })
+            });
+            
+            const data = await res.json();
+            
+            if (res.ok && data.status === 'ok') {
+                statusDiv.innerHTML = '✓ Сообщение отправлено!';
+                statusDiv.className = 'success';
+                form.reset();
+                
+                // Скрыть сообщение через 3 секунды
+                setTimeout(() => {
+                    statusDiv.innerHTML = '';
+                    statusDiv.className = '';
+                }, 3000);
+            } else {
+                // Показываем ошибку с сервера
+                statusDiv.innerHTML = `✗ ${data.message || 'Ошибка отправки'}`;
+                statusDiv.className = 'error';
+            }
+            
+        } catch (err) {
+            statusDiv.innerHTML = '✗ Ошибка соединения с сервером';
+            statusDiv.className = 'error';
+        }
+    };
+}
+    </script>
+</body>
+</html>
