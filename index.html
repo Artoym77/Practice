@@ -100,3 +100,124 @@
             </div>
         </div>
     </section>
+<!-- ТОВАРЫ (с дата-атрибутами для фильтрации) -->
+    <section class="products">
+        <div class="container"><div class="products">
+    <div class="container">
+        <div class="section-header">
+            <h2>Популярные товары</h2>
+        </div>
+        
+        <!-- СПИННЕР (индикатор загрузки) -->
+        <div id="loadingSpinner" class="spinner-container">
+            <div class="spinner"></div>
+            <p>Загрузка товаров...</p>
+        </div>
+        
+        <!-- Сетка товаров (изначально скрыта) -->
+        <div id="productsGrid" class="products-grid" style="display: none;"></div>
+    </div>
+</div>
+            <div class="section-header">
+                <h2>Популярные товары</h2>
+                <a href="#" class="view-all">Весь каталог <i class="fas fa-long-arrow-alt-right"></i></a>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточка 1 - Верхняя одежда -->
+                <div class="product-card fade-in" data-category="outerwear" data-id="0">
+                    <div class="product-image">
+                        <img src="https://vjazhi.ru/images/elenay_perevody/sweaters/Harlow/Harlow2.jpg" alt="Свитер оверсайз">
+                        <span class="product-badge">Хит</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Свитер оверсайз</h3>
+                        <div class="product-price">$89.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 2 - Верхняя одежда (платье) -->
+                <div class="product-card fade-in" style="animation-delay: 0.1s" data-category="outerwear" data-id="1">
+                    <div class="product-image">
+                        <img src="https://postmeridiem-brand.com/upload/dev2fun.imagecompress/webp/iblock/ca7/51t8iynt8vpkyfykdis5mz07bjlec7pu.webp" alt="Платье миди">
+                        <span class="product-badge orange-badge">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Платье миди</h3>
+                        <div class="product-price">$129.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 3 - Верхняя одежда (джинсы) -->
+                <div class="product-card fade-in" style="animation-delay: 0.2s" data-category="outerwear" data-id="2">
+                    <div class="product-image">
+                        <img src="https://4bf109.ycdn.akinoncloud.com/products/2024/01/19/518750/ac5f3266-1bc9-4568-8844-cf86d3f60fe7_size624x818.jpg" alt="Джинсы прямые">
+                    </div>
+                    <div class="product-info">
+                        <h3>Джинсы прямые</h3>
+                        <div class="product-price">$79.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 4 - Обувь -->
+                <div class="product-card fade-in" style="animation-delay: 0.3s" data-category="shoes" data-id="3">
+                    <div class="product-image">
+                        <img src="https://static.insales-cdn.com/images/products/1/4765/911626909/DSC01055_result.jpg" alt="Кроссовки">
+                        <span class="product-badge sale-badge">-20%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Кроссовки белые</h3>
+                        <div class="product-price"><span class="old-price">$99.99</span> $79.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Дополнительные товары для демонстрации фильтрации (День 3) -->
+                <!-- Карточка 5 - Аксессуары -->
+                <div class="product-card fade-in" data-category="accessories" data-id="4">
+                    <div class="product-image">
+                        <img src="https://static.insales-cdn.com/images/products/1/4859/984470267/7178708669.jpg" alt="Сумка кожаная">
+                        <span class="product-badge">Хит</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Сумка кожаная</h3>
+                        <div class="product-price">$149.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 6 - Футболки -->
+                <div class="product-card fade-in" style="animation-delay: 0.1s" data-category="t-shirts" data-id="5">
+                    <div class="product-image">
+                        <img src="https://tvoe.ru/img/2i8p3bo/product/754/1005/8/4660303275015-5.jpg" alt="Футболка хлопок">
+                        <span class="product-badge orange-badge">Новинка</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Футболка хлопок</h3>
+                        <div class="product-price">$39.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 7 - Аксессуары -->
+                <div class="product-card fade-in" style="animation-delay: 0.2s" data-category="accessories" data-id="6">
+                    <div class="product-image">
+                        <img src="https://ir.ozone.ru/s3/multimedia-s/c1000/6814984348.jpg" alt="Часы наручные">
+                    </div>
+                    <div class="product-info">
+                        <h3>Часы наручные</h3>
+                        <div class="product-price">$199.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+                <!-- Карточка 8 - Обувь -->
+                <div class="product-card fade-in" style="animation-delay: 0.3s" data-category="shoes" data-id="7">
+                    <div class="product-image">
+                        <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd43b3416099a43548afa2d9300f46a521.jpg" alt="Ботинки зимние">
+                        <span class="product-badge sale-badge">-15%</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ботинки зимние</h3>
+                        <div class="product-price"><span class="old-price">$179.99</span> $152.99</div>
+                        <button class="btn-add-to-cart orange-hover"><i class="fas fa-shopping-cart"></i> В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
