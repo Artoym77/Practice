@@ -221,3 +221,220 @@
             </div>
         </div>
     </section>
+       <!-- ПРЕИМУЩЕСТВА -->
+    <section class="features">
+        <div class="container features-container">
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-truck-fast"></i>
+                <h3>Бесплатная доставка</h3>
+                <p>При заказе от $100</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-rotate-left"></i>
+                <h3>Легкий возврат</h3>
+                <p>30 дней на возврат</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-lock"></i>
+                <h3>Безопасная оплата</h3>
+                <p>Защита ваших данных</p>
+            </div>
+            <div class="feature-item scale-on-hover">
+                <i class="fas fa-headset"></i>
+                <h3>Поддержка 24/7</h3>
+                <p>Ответим на вопросы</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+<section class="contact-form-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Есть вопросы?</h2>
+            <p>Напишите нам</p>
+        </div>
+        <form id="feedbackForm" class="feedback-form">
+            <input type="text" id="formName" placeholder="Ваше имя" required>
+            <input type="email" id="formEmail" placeholder="Ваш email" required>
+            <textarea id="formMessage" placeholder="Ваше сообщение" rows="4" required></textarea>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+            <div id="formStatus"></div>
+        </form>
+    </div>
+</section>
+<footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo"><i class="fas fa-tshirt"></i> StyleImpulse</a>
+                <p>Стиль, который вдохновляет. Модная одежда для смелых и уверенных.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Магазин</h4>
+                <ul>
+                    <li><a href="#">Каталог</a></li>
+                    <li><a href="#">Новинки</a></li>
+                    <li><a href="#">Распродажа</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Информация</h4>
+                <ul>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Частые вопросы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> hello@styleimpulse.com</li>
+                    <li><i class="fas fa-phone-alt"></i> +7 (999) 123-45-67</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 StyleImpulse. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО (День 3) -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-nav modal-prev" id="modalPrev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="modal-nav modal-next" id="modalNext">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImg" src="" alt="Product image">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle"></h3>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <button class="btn-add-to-cart orange-hover" id="modalAddToCart">
+                        <i class="fas fa-shopping-cart"></i> Добавить в корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+let productsData = []; // Пустой массив, пока данные не пришли с сервера
+
+// Функция загрузки товаров с сервера
+async function loadProductsFromServer() {
+    const spinner = document.getElementById('loadingSpinner');
+    const productsGrid = document.getElementById('productsGrid');
+    
+    // Показываем спиннер, скрываем сетку
+    spinner.style.display = 'block';
+    productsGrid.style.display = 'none';
+    
+    try {
+        const response = await fetch('http://localhost:3000/api/works');
+        const products = await response.json();
+        productsData = products;
+        
+        console.log('Товары загружены:', productsData.length);
+        
+        // Скрываем спиннер, показываем сетку
+        spinner.style.display = 'none';
+        productsGrid.style.display = 'grid';
+        
+        // Отображаем товары
+        displayProducts(productsData);
+        
+    } catch (error) {
+        console.error('Ошибка:', error);
+        spinner.innerHTML = '<p style="color: red;">Ошибка загрузки товаров</p>';
+    }
+}
+
+// Функция отображения товаров
+function displayProducts(products) {
+    const productsGrid = document.getElementById('productsGrid');
+    productsGrid.innerHTML = '';
+    
+    products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.setAttribute('data-id', product.id);
+        card.setAttribute('data-category', product.category);
+        card.style.animationDelay = `${index * 0.05}s`;
+        card.innerHTML = `
+            <div class="product-image">
+                <img src="${product.imageUrl}" alt="${product.title}">
+                <span class="product-badge">Хит</span>
+            </div>
+            <div class="product-info">
+                <h3>${product.title}</h3>
+                <div class="product-price">$${product.price || '99.99'}</div>
+                <button class="btn-add-to-cart">В корзину</button>
+            </div>
+        `;
+        productsGrid.appendChild(card);
+    });
+}
+
+// Загружаем товары при загрузке страницы
+loadProductsFromServer();
+
+        // ========== 1. ФИЛЬТРАЦИЯ КАРТОЧЕК ==========
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        // Функция фильтрации
+        function filterProducts(category) {
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                    // Добавляем анимацию появления
+                    card.style.animation = 'fadeInUp 0.5s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Обработчики для кнопок фильтрации
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Убираем active у всех кнопок
+                filterButtons.forEach(b => b.classList.remove('active'));
+                // Добавляем active текущей
+                btn.classList.add('active');
+                // Фильтруем товары
+                const filterValue = btn.getAttribute('data-filter');
+                filterProducts(filterValue);
+            });
+        });
+
+        // Фильтрация при клике на категории (День 3 - используем dataset)
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                // Находим соответствующую кнопку фильтра и активируем её
+                filterButtons.forEach(btn => {
+                    if (btn.getAttribute('data-filter') === category) {
+                        btn.click();
+                    }
+                });
+                // Плавный скролл к товарам
+                document.querySelector('.products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
