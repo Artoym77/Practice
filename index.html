@@ -438,3 +438,241 @@ loadProductsFromServer();
                 document.querySelector('.products').scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });
+ // ========== 2. МОДАЛЬНОЕ ОКНО ==========
+        const modal = document.getElementById('productModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalClose = document.getElementById('modalClose');
+        const modalPrev = document.getElementById('modalPrev');
+        const modalNext = document.getElementById('modalNext');
+        
+        let currentProductId = 0;
+        let currentVisibleProducts = [];
+
+        // Обновляем список видимых товаров для навигации
+        function updateVisibleProducts() {
+            currentVisibleProducts = [];
+            productCards.forEach(card => {
+                if (card.style.display !== 'none') {
+                    const id = parseInt(card.getAttribute('data-id'));
+                    currentVisibleProducts.push(id);
+                }
+            });
+        }
+
+        // Открыть модальное окно с товаром по ID
+        function openModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProductId = productId;
+            updateVisibleProducts();
+            
+            modalImg.src = product.image;
+            modalTitle.textContent = product.title;
+            if (product.oldPrice) {
+                modalPrice.innerHTML = `<span class="old-price">${product.oldPrice}</span> ${product.price}`;
+            } else {
+                modalPrice.textContent = product.price;
+            }
+            modalDescription.textContent = product.description;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Следующий товар
+        function nextProduct() {
+            const currentIndex = currentVisibleProducts.indexOf(currentProductId);
+            if (currentIndex < currentVisibleProducts.length - 1) {
+                const nextId = currentVisibleProducts[currentIndex + 1];
+                openModal(nextId);
+            } else if (currentVisibleProducts.length > 0) {
+                // Зацикливание: переходим к первому
+                openModal(currentVisibleProducts[0]);
+            }
+        }
+
+        // Предыдущий товар
+        function prevProduct() {
+            const currentIndex = currentVisibleProducts.indexOf(currentProductId);
+            if (currentIndex > 0) {
+                const prevId = currentVisibleProducts[currentIndex - 1];
+                openModal(prevId);
+            } else if (currentVisibleProducts.length > 0) {
+                // Зацикливание: переходим к последнему
+                openModal(currentVisibleProducts[currentVisibleProducts.length - 1]);
+            }
+        }
+
+        // Добавляем обработчики кликов на карточки товаров
+        productCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Не открываем модалку, если клик по кнопке "В корзину"
+                if (e.target.closest('.btn-add-to-cart')) {
+                    return;
+                }
+                const productId = parseInt(card.getAttribute('data-id'));
+                openModal(productId);
+            });
+        });
+
+        // Обработчики для модального окна
+        modalClose.addEventListener('click', closeModal);
+        modalPrev.addEventListener('click', prevProduct);
+        modalNext.addEventListener('click', nextProduct);
+        
+        // Закрытие по клику на фон
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Закрытие по Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+            if (e.key === 'ArrowRight' && modal.classList.contains('active')) {
+                nextProduct();
+            }
+            if (e.key === 'ArrowLeft' && modal.classList.contains('active')) {
+                prevProduct();
+            }
+        });
+
+        // ========== 3. КНОПКИ "В КОРЗИНУ" (уведомления) ==========
+        const addToCartButtons = document.querySelectorAll('.btn-add-to-cart');
+        addToCartButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.product-card');
+                const productTitle = card.querySelector('h3').textContent;
+                
+                // Создаём временное уведомление
+                const notification = document.createElement('div');
+                notification.textContent = `✓ ${productTitle} добавлен в корзину!`;
+                notification.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: var(--orange);
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 40px;
+                    font-weight: 500;
+                    z-index: 2000;
+                    animation: slideInRight 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOutRight 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 2000);
+            });
+        });
+
+        // Добавляем стили для уведомлений (в CSS добавятся позже)
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
+
+        // Мобильное меню
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+// ОТПРАВКА ФОРМЫ
+// ОТПРАВКА ФОРМЫ С ОБРАБОТКОЙ ОШИБОК
+const form = document.getElementById('feedbackForm');
+const statusDiv = document.getElementById('formStatus');
+
+if (form) {
+    form.onsubmit = async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('formName').value;
+        const email = document.getElementById('formEmail').value;
+        const text = document.getElementById('formMessage').value;
+        
+        statusDiv.innerHTML = 'Отправка...';
+        statusDiv.className = '';
+        
+        try {
+            const res = await fetch('http://localhost:3000/api/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, text })
+            });
+            
+            const data = await res.json();
+            
+            if (res.ok && data.status === 'ok') {
+                statusDiv.innerHTML = '✓ Сообщение отправлено!';
+                statusDiv.className = 'success';
+                form.reset();
+                
+                // Скрыть сообщение через 3 секунды
+                setTimeout(() => {
+                    statusDiv.innerHTML = '';
+                    statusDiv.className = '';
+                }, 3000);
+            } else {
+                // Показываем ошибку с сервера
+                statusDiv.innerHTML = `✗ ${data.message || 'Ошибка отправки'}`;
+                statusDiv.className = 'error';
+            }
+            
+        } catch (err) {
+            statusDiv.innerHTML = '✗ Ошибка соединения с сервером';
+            statusDiv.className = 'error';
+        }
+    };
+}
+    </script>
+</body>
+</html>
