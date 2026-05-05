@@ -303,3 +303,70 @@
             <p>&copy; 2026 StyleImpulse. Все права защищены.</p>
         </div>
     </footer>
+// ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
+
+        // Мобильное меню
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+// ОТПРАВКА ФОРМЫ
+// ОТПРАВКА ФОРМЫ С ОБРАБОТКОЙ ОШИБОК
+const form = document.getElementById('feedbackForm');
+const statusDiv = document.getElementById('formStatus');
+
+if (form) {
+    form.onsubmit = async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('formName').value;
+        const email = document.getElementById('formEmail').value;
+        const text = document.getElementById('formMessage').value;
+        
+        statusDiv.innerHTML = 'Отправка...';
+        statusDiv.className = '';
+        
+        try {
+            const res = await fetch('http://localhost:3000/api/message', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, text })
+            });
+            
+            const data = await res.json();
+            
+            if (res.ok && data.status === 'ok') {
+                statusDiv.innerHTML = '✓ Сообщение отправлено!';
+                statusDiv.className = 'success';
+                form.reset();
+                
+                // Скрыть сообщение через 3 секунды
+                setTimeout(() => {
+                    statusDiv.innerHTML = '';
+                    statusDiv.className = '';
+                }, 3000);
+            } else {
+                // Показываем ошибку с сервера
+                statusDiv.innerHTML = `✗ ${data.message || 'Ошибка отправки'}`;
+                statusDiv.className = 'error';
+            }
+            
+        } catch (err) {
+            statusDiv.innerHTML = '✗ Ошибка соединения с сервером';
+            statusDiv.className = 'error';
+        }
+    };
+}
+    </script>
+</body>
+</html>
